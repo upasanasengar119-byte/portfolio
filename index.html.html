@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Upasana Sengar — Data Scientist / NLP & GenAI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0d1922;
+    --bg-alt:#122431;
+    --panel:#152a38;
+    --text:#e9f1f5;
+    --text-dim:#8ba3b5;
+    --text-faint:#5c7386;
+    --accent:#43d9c3;
+    --accent-soft:rgba(67,217,195,0.14);
+    --accent-2:#f2a65a;
+    --line:rgba(233,241,245,0.09);
+    --line-strong:rgba(233,241,245,0.16);
+    --radius:10px;
+    --maxw:920px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',-apple-system,sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--accent);color:#06181a;}
+  a{color:inherit;}
+  h1,h2,h3{font-family:'Space Grotesk',sans-serif;margin:0;letter-spacing:-0.01em;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;}
+
+  /* background texture: faint grid + noise-like dots */
+  .bg-fx{
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    background-image:
+      radial-gradient(circle at 18% 8%, rgba(67,217,195,0.07), transparent 42%),
+      radial-gradient(circle at 85% 78%, rgba(242,166,90,0.05), transparent 45%);
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:blur(10px);
+    background:rgba(13,25,34,0.72);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;}
+  .brand{font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--accent);letter-spacing:0.02em;}
+  .brand b{color:var(--text);font-weight:500;}
+  .navlinks{display:flex;gap:26px;font-size:13px;color:var(--text-dim);font-family:'JetBrains Mono',monospace;}
+  .navlinks a{text-decoration:none;transition:color .2s;}
+  .navlinks a:hover{color:var(--accent);}
+  @media(max-width:640px){.navlinks{display:none;}}
+
+  /* ---------- HERO ---------- */
+  header.hero{position:relative;z-index:1;padding:96px 0 64px;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--accent);
+    letter-spacing:0.06em;text-transform:uppercase;margin-bottom:22px;
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);
+    box-shadow:0 0 0 4px var(--accent-soft);animation:pulse 2.4s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
+  header.hero h1{font-size:clamp(38px,7vw,64px);font-weight:600;line-height:1.05;}
+  header.hero h1 span{color:var(--accent);}
+  .role{margin-top:14px;font-size:clamp(16px,2.4vw,19px);color:var(--text-dim);font-weight:500;font-family:'Space Grotesk',sans-serif;}
+  .thesis{max-width:620px;margin-top:22px;color:var(--text-dim);font-size:15.5px;}
+  .thesis b{color:var(--text);font-weight:600;}
+  .cta-row{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:8px;
+    font-family:'JetBrains Mono',monospace;font-size:13px;text-decoration:none;
+    border:1px solid var(--line-strong);color:var(--text);transition:all .2s;
+  }
+  .btn:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px);}
+  .btn.solid{background:var(--accent);color:#06181a;border-color:var(--accent);font-weight:500;}
+  .btn.solid:hover{background:#5be5d1;color:#06181a;}
+
+  /* ---------- PIPELINE THREAD (signature element) ---------- */
+  .pipeline{position:relative;z-index:1;}
+  .thread-track{
+    position:absolute;left:19px;top:0;bottom:0;width:2px;
+    background:linear-gradient(to bottom, transparent, var(--line-strong) 4%, var(--line-strong) 96%, transparent);
+  }
+  .thread-track::after{
+    content:'';position:absolute;left:-1px;top:0;width:4px;height:70px;
+    background:linear-gradient(to bottom, transparent, var(--accent), transparent);
+    filter:blur(1px);
+    animation:flow 5s linear infinite;
+    opacity:0.85;
+  }
+  @keyframes flow{0%{top:-70px;}100%{top:100%;}}
+  .node-row{position:relative;padding-left:56px;margin-bottom:6px;}
+  .node-dot{
+    position:absolute;left:11px;top:6px;width:18px;height:18px;border-radius:50%;
+    background:var(--bg-alt);border:2px solid var(--accent);z-index:2;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .node-dot::after{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent);}
+
+  /* ---------- SECTIONS ---------- */
+  section{position:relative;z-index:1;padding:56px 0;}
+  section + section{border-top:1px solid var(--line);}
+  .sec-label{
+    font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-faint);
+    text-transform:uppercase;letter-spacing:0.12em;margin-bottom:8px;
+  }
+  .sec-title{font-size:clamp(22px,3.4vw,30px);font-weight:600;margin-bottom:26px;}
+
+  /* about */
+  .about-text{max-width:680px;color:var(--text-dim);font-size:15.5px;}
+  .about-text p + p{margin-top:14px;}
+  .about-text b{color:var(--text);font-weight:600;}
+
+  /* skills pipeline stages */
+  .stages{display:flex;flex-direction:column;gap:0;}
+  .stage{
+    position:relative;padding-left:56px;padding-bottom:34px;
+  }
+  .stage:last-child{padding-bottom:0;}
+  .stage .node-dot{background:var(--panel);}
+  .stage-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px;}
+  .stage-code{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--accent);letter-spacing:0.05em;}
+  .stage-name{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:17px;}
+  .stage-arrow{color:var(--text-faint);font-size:13px;font-family:'JetBrains Mono',monospace;}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{
+    font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--text-dim);
+    background:var(--panel);border:1px solid var(--line);padding:5px 11px;border-radius:6px;
+  }
+
+  /* experience */
+  .job{position:relative;padding-left:56px;padding-bottom:38px;}
+  .job:last-child{padding-bottom:0;}
+  .job-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:2px;}
+  .job-title{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:18px;}
+  .job-date{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--accent);white-space:nowrap;}
+  .job-org{color:var(--text-dim);font-size:14px;margin-bottom:14px;font-style:italic;}
+  .job ul{margin:0;padding-left:18px;color:var(--text-dim);font-size:14.5px;}
+  .job li{margin-bottom:7px;}
+  .job li::marker{color:var(--accent);}
+
+  /* projects */
+  .proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  @media(max-width:700px){.proj-grid{grid-template-columns:1fr;}}
+  .proj-card{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;transition:border-color .2s, transform .2s;
+  }
+  .proj-card:hover{border-color:var(--accent);transform:translateY(-2px);}
+  .proj-title{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16.5px;margin-bottom:10px;}
+  .proj-stack{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;}
+  .proj-stack span{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--accent-2);background:rgba(242,166,90,0.1);padding:3px 8px;border-radius:5px;}
+  .proj-card ul{margin:0;padding-left:16px;color:var(--text-dim);font-size:13.5px;}
+  .proj-card li{margin-bottom:6px;}
+  .proj-card li::marker{color:var(--text-faint);}
+
+  /* education */
+  .edu-row{position:relative;padding-left:56px;padding-bottom:22px;}
+  .edu-row:last-child{padding-bottom:0;}
+  .edu-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+  .edu-deg{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:15.5px;}
+  .edu-date{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--accent);}
+  .edu-school{color:var(--text-dim);font-size:13.5px;margin-top:2px;}
+
+  /* certs */
+  .cert-list{display:flex;flex-wrap:wrap;gap:10px;}
+  .cert-chip{
+    font-size:13px;color:var(--text-dim);background:var(--bg-alt);border:1px solid var(--line);
+    padding:8px 14px;border-radius:20px;
+  }
+  .cert-chip b{color:var(--text);font-weight:500;}
+
+  /* footer / contact */
+  footer{position:relative;z-index:1;padding:70px 0 50px;text-align:center;}
+  footer h2{font-size:clamp(24px,4vw,34px);margin-bottom:14px;}
+  footer p{color:var(--text-dim);max-width:480px;margin:0 auto 30px;font-size:15px;}
+  .foot-links{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-bottom:36px;}
+  .foot-bottom{color:var(--text-faint);font-size:12.5px;font-family:'JetBrains Mono',monospace;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-fx"></div>
+
+<nav>
+  <div class="wrap">
+    <div class="brand"><b>upasana</b>.sengar()</div>
+    <div class="navlinks">
+      <a href="#about">about</a>
+      <a href="#skills">skills</a>
+      <a href="#experience">experience</a>
+      <a href="#projects">projects</a>
+      <a href="#education">education</a>
+      <a href="#contact">contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><span class="dot"></span>open to new opportunities</div>
+    <h1>Upasana Sengar<br><span>builds pipelines that turn raw data into understanding.</span></h1>
+    <div class="role">Data Scientist — NLP · LLMs · Retrieval-Augmented Generation</div>
+    <p class="thesis">Two years spent moving text through every stage of a pipeline — from <b>ingesting</b> raw enterprise documents, to <b>detecting</b> what's sensitive inside them, to <b>retrieving</b> and <b>generating</b> answers from them at scale. Based in Pune, India.</p>
+    <div class="cta-row">
+      <a class="btn solid" href="mailto:upasanasengar119@gmail.com">Email me →</a>
+      <a class="btn" href="https://linkedin.com/in/upasana-sengar" target="_blank">LinkedIn</a>
+      <a class="btn" href="https://github.com/upasanasengar119-byte" target="_blank">GitHub</a>
+    </div>
+  </div>
+</header>
+
+<div class="pipeline">
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-label">01 · about</div>
+    <h2 class="sec-title">Profile</h2>
+    <div class="about-text">
+      <p>I'm a <b>Data Scientist at Data Dynamics</b> in Pune, where I build NLP-driven systems for enterprise-scale document processing — detecting personally identifiable information using BERT-based models and rule-based techniques, and shipping the scalable Python + Kafka pipelines that carry that text through production.</p>
+      <p>On the deployment side, I run Python microservices through <b>Docker and Kubernetes</b>, monitor them with Lens, and tune autoscaling so they hold up under real load. Lately, most of my curiosity has been pulled toward <b>LLMs and Retrieval-Augmented Generation</b> — teaching systems not just to process text, but to reason over it.</p>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-label">02 · skills</div>
+    <h2 class="sec-title">How data moves through my stack</h2>
+
+    <div class="stages">
+
+      <div class="stage">
+        <div class="node-dot"></div>
+        <div class="stage-head">
+          <span class="stage-code">STAGE 01</span>
+          <span class="stage-name">Ingest</span>
+          <span class="stage-arrow">// bring raw data in, reliably, at speed</span>
+        </div>
+        <div class="tags">
+          <span class="tag">Apache Kafka</span><span class="tag">Multithreading</span>
+          <span class="tag">Aho-Corasick</span><span class="tag">ETL</span>
+          <span class="tag">Data Pipelines</span>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="node-dot"></div>
+        <div class="stage-head">
+          <span class="stage-code">STAGE 02</span>
+          <span class="stage-name">Understand</span>
+          <span class="stage-arrow">// parse, tag, and flag what matters</span>
+        </div>
+        <div class="tags">
+          <span class="tag">NLP</span><span class="tag">Regex</span>
+          <span class="tag">Named Entity Recognition</span><span class="tag">BERT</span>
+          <span class="tag">PII Detection</span>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="node-dot"></div>
+        <div class="stage-head">
+          <span class="stage-code">STAGE 03</span>
+          <span class="stage-name">Retrieve & Generate</span>
+          <span class="stage-arrow">// answer questions grounded in real context</span>
+        </div>
+        <div class="tags">
+          <span class="tag">LLMs</span><span class="tag">RAG</span>
+          <span class="tag">LangChain</span><span class="tag">Qdrant</span>
+          <span class="tag">Prompt Engineering</span>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="node-dot"></div>
+        <div class="stage-head">
+          <span class="stage-code">STAGE 04</span>
+          <span class="stage-name">Serve</span>
+          <span class="stage-arrow">// ship it, and keep it standing under load</span>
+        </div>
+        <div class="tags">
+          <span class="tag">Docker</span><span class="tag">Kubernetes</span>
+          <span class="tag">Lens</span><span class="tag">Autoscaling</span>
+          <span class="tag">Microservices</span>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="node-dot"></div>
+        <div class="stage-head">
+          <span class="stage-code">STAGE 00</span>
+          <span class="stage-name">Foundation</span>
+          <span class="stage-arrow">// the languages and libraries underneath it all</span>
+        </div>
+        <div class="tags">
+          <span class="tag">Python</span><span class="tag">SQL</span>
+          <span class="tag">Scikit-learn</span><span class="tag">NumPy / Pandas</span>
+          <span class="tag">PostgreSQL / MySQL</span><span class="tag">REST APIs</span>
+          <span class="tag">RBAC</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-label">03 · experience</div>
+    <h2 class="sec-title">Where I've worked</h2>
+
+    <div class="job">
+      <div class="node-dot"></div>
+      <div class="job-top">
+        <span class="job-title">Junior Data Scientist</span>
+        <span class="job-date mono">NOV 2024 — PRESENT</span>
+      </div>
+      <div class="job-org">Data Dynamics, Pune</div>
+      <ul>
+        <li>Built enterprise metadata scanning and analysis systems for large-scale document processing</li>
+        <li>Improved PII detection accuracy using BERT-based NLP models combined with rule-based techniques</li>
+        <li>Designed scalable text processing pipelines using Python, regex, and Aho-Corasick keyword matching</li>
+        <li>Engineered Kafka-based architecture for high-throughput, fault-tolerant file ingestion</li>
+        <li>Deployed and managed Python microservices with Docker and Kubernetes; monitored via Lens and tuned autoscaling for reliability</li>
+        <li>Partnered with engineering and product teams to ship production-grade NLP and RAG-based solutions</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="node-dot"></div>
+      <div class="job-top">
+        <span class="job-title">Siebel Developer Intern</span>
+        <span class="job-date mono">JAN 2024 — JUL 2024</span>
+      </div>
+      <div class="job-org">Cubastion Consulting, Gurugram</div>
+      <ul>
+        <li>Customized CRM modules and automated backend workflows using Oracle Siebel CRM</li>
+        <li>Integrated SOAP-based web services with external enterprise systems</li>
+        <li>Wrote and optimized SQL queries for CRM-related data operations</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-label">04 · projects</div>
+    <h2 class="sec-title">Things I've built</h2>
+
+    <div class="proj-grid">
+
+      <div class="proj-card">
+        <div class="proj-title">PII Detection System</div>
+        <div class="proj-stack"><span>Python</span><span>NLP</span><span>BERT</span><span>Regex</span></div>
+        <ul>
+          <li>Detects names, IDs, and IPs by combining NLP with regex-based pattern matching</li>
+          <li>Rule-based filtering layered on ML output to cut false positives</li>
+          <li>Boundary-aware matching handles edge cases across document types</li>
+        </ul>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-title">Scalable Text Processing Pipeline</div>
+        <div class="proj-stack"><span>Python</span><span>Kafka</span><span>Multithreading</span></div>
+        <ul>
+          <li>High-throughput pipeline using multithreading + Kafka for near real-time processing</li>
+          <li>Aho-Corasick matching tuned for minimal memory footprint at scale</li>
+          <li>Modular stages built for easy extension to new document formats</li>
+        </ul>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-title">AI Knowledge Assistant — RAG Chatbot</div>
+        <div class="proj-stack"><span>LangChain</span><span>OpenAI</span><span>Qdrant</span></div>
+        <ul>
+          <li>RAG chatbot for intelligent, contextual document querying</li>
+          <li>Embedding + ingestion pipeline built on LangChain and Qdrant for semantic search</li>
+          <li>LLM APIs integrated for context-aware, enterprise-grounded responses</li>
+        </ul>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-title">Enterprise RAG Intelligence System</div>
+        <div class="proj-stack"><span>RBAC</span><span>Qdrant</span><span>LLM</span></div>
+        <ul>
+          <li>Secure RAG system querying PDFs, JSON logs, reports, and structured data</li>
+          <li>Role-Based Access Control enforces permission-aware retrieval</li>
+          <li>Full ingestion → chunking → embedding → retrieval pipeline for grounded answers</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="sec-label">05 · education</div>
+    <h2 class="sec-title">Academic background</h2>
+
+    <div class="edu-row">
+      <div class="node-dot"></div>
+      <div class="edu-top">
+        <span class="edu-deg">B.E., Computer Science Engineering</span>
+        <span class="edu-date mono">2020 — 2024</span>
+      </div>
+      <div class="edu-school">Chandigarh University · CGPA 8.04</div>
+    </div>
+
+    <div class="edu-row">
+      <div class="node-dot"></div>
+      <div class="edu-top">
+        <span class="edu-deg">12th Grade, CBSE</span>
+        <span class="edu-date mono">2019</span>
+      </div>
+      <div class="edu-school">S.B.S Senior Secondary School · 78.2%</div>
+    </div>
+
+    <div class="edu-row">
+      <div class="node-dot"></div>
+      <div class="edu-top">
+        <span class="edu-deg">10th Grade, CBSE</span>
+        <span class="edu-date mono">2017</span>
+      </div>
+      <div class="edu-school">S.B.S Senior Secondary School · CGPA 10.0</div>
+    </div>
+
+  </div>
+</section>
+
+</div><!-- /.pipeline -->
+
+<section id="certs" style="border-top:1px solid var(--line);">
+  <div class="wrap">
+    <div class="sec-label">06 · certifications</div>
+    <h2 class="sec-title">Continuing education</h2>
+    <div class="cert-list">
+      <div class="cert-chip"><b>DBMS</b> — IIT Kharagpur (NPTEL)</div>
+      <div class="cert-chip"><b>Software Testing</b> — IIT Bangalore (NPTEL)</div>
+      <div class="cert-chip"><b>NoSQL Databases</b> — Coursera</div>
+      <div class="cert-chip"><b>Machine Learning</b> — Internshala</div>
+      <div class="cert-chip"><b>Spark & ML Engineering</b> — Coursera</div>
+      <div class="cert-chip"><b>Big Data with Spark & Hadoop</b> — Coursera</div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="sec-label" style="justify-content:center;display:flex;">get in touch</div>
+    <h2>Let's build something<br>worth shipping.</h2>
+    <p>Open to Data Science, NLP, and GenAI roles — in Pune or remote. Reach out and I'll get back to you quickly.</p>
+    <div class="foot-links">
+      <a class="btn solid" href="mailto:upasanasengar119@gmail.com">upasanasengar119@gmail.com</a>
+      <a class="btn" href="tel:+919149262325">+91-9149262325</a>
+      <a class="btn" href="https://linkedin.com/in/upasana-sengar" target="_blank">LinkedIn ↗</a>
+      <a class="btn" href="https://github.com/upasanasengar119-byte" target="_blank">GitHub ↗</a>
+    </div>
+    <div class="foot-bottom">Pune, Maharashtra, India — built with care.</div>
+  </div>
+</footer>
+
+</body>
+</html>
